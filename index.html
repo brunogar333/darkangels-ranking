@@ -8,7 +8,22 @@
 
     <h1>🏆 Ranking DarksAngels</h1>
 
-    <p>La web está funcionando correctamente.</p>
+    <div id="resultado">Cargando datos...</div>
+
+    <script>
+        const SHEET_ID = "1DZRZQr-GPsAZd2QM0MhhV6llLaZRt8fNzO11CMa3jYc";
+
+        fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`)
+        .then(res => res.text())
+        .then(text => {
+            document.getElementById("resultado").innerText =
+                "Conexión con Google Sheets exitosa";
+        })
+        .catch(error => {
+            document.getElementById("resultado").innerText =
+                "Error: " + error;
+        });
+    </script>
 
 </body>
 </html>
