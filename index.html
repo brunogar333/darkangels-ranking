@@ -3,27 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <title>DarksAngels Ranking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #eee;
+        }
+    </style>
 </head>
 <body>
 
-    <h1>🏆 Ranking DarksAngels</h1>
+<h1>🏆 Ranking DarksAngels</h1>
 
-    <div id="resultado">Cargando datos...</div>
+<div id="ranking">Cargando ranking...</div>
 
-    <script>
-        const SHEET_ID = "1DZRZQr-GPsAZd2QM0MhhV6llLaZRt8fNzO11CMa3jYc";
+<script>
+const SHEET_ID = "1DZRZQr-GPsAZd2QM0MhhV6llLaZRt8fNzO11CMa3jYc";
 
-        fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`)
-        .then(res => res.text())
-        .then(text => {
-            document.getElementById("resultado").innerText =
-                "Conexión con Google Sheets exitosa";
-        })
-        .catch(error => {
-            document.getElementById("resultado").innerText =
-                "Error: " + error;
-        });
-    </script>
+fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`)
+.then(res => res.text())
+.then(data => {
+
+    const json = JSON.parse(
+        data.substring(47).slice(0, -2)
+    );
+
+    const rows = json.table.rows;
+
+    let html = `
+        <table>
+            <tr>
+                <th>Jugador</th>
+                <th>Ayuda</th>
+                <th>Construcción</th>
+                <th>PvP</th>
+                <th>Total</th>
+            </tr>
+    `;
+
+    rows.forEach(row => {
+
+        html += `
+            <tr>
+                <td>${row.c[0]?.v ?? ""}</td>
+                <td>${row.c[1]?.v ?? 0}</td>
+                <td>${row.c[2]?.v ?? 0}</td>
+                <td>${row.c[3]?.v ?? 0}</td>
+                <td>${row.c[4]?.v ?? 0}</td>
+            </tr>
+        `;
+    });
+
+    html += "</table>";
+
+    document.getElementById("ranking").innerHTML = html;
+});
+</script>
 
 </body>
 </html>
