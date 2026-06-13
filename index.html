@@ -45,11 +45,19 @@ fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`)
         data.substring(47).slice(0, -2)
     );
 
-    const rows = json.table.rows;
+    let rows = json.table.rows;
+
+    // Ordenar por Total (columna 5)
+    rows.sort((a, b) => {
+        const totalA = a.c[4]?.v ?? 0;
+        const totalB = b.c[4]?.v ?? 0;
+        return totalB - totalA;
+    });
 
     let html = `
         <table>
             <tr>
+                <th>Puesto</th>
                 <th>Jugador</th>
                 <th>Ayuda</th>
                 <th>Construcción</th>
@@ -58,10 +66,11 @@ fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`)
             </tr>
     `;
 
-    rows.forEach(row => {
+    rows.forEach((row, index) => {
 
         html += `
             <tr>
+                <td>${index + 1}</td>
                 <td>${row.c[0]?.v ?? ""}</td>
                 <td>${row.c[1]?.v ?? 0}</td>
                 <td>${row.c[2]?.v ?? 0}</td>
